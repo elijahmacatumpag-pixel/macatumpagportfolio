@@ -73,9 +73,9 @@
             min-height: 90vh;
 
             display: flex;
-            /*justify-content: center; */
-            align-items: center; 
-            margin-left: 15%;
+            justify-content: center;
+            align-items: center;
+            gap: clamp(2rem, 4vw, 4rem);
             text-align: left;       
             padding: 40px 20px;
 
@@ -89,7 +89,8 @@
         }
 
         .hero-content {
-            max-width: 800px;
+            flex: 0 1 500px;
+            max-width: 100%;
         }
 
         .hero h1 {
@@ -118,21 +119,22 @@
             font-size: 18px;
             color: #cccccc;
             margin-bottom: 30px;
-            width: 500px
+            width: 100%;
+            max-width: 500px;
             
         }
 
         .hero-photo {
-             flex: 0 0 280px;
+             flex: 0 1 300px;
 
              
         }
 
         .hero-photo img {
-            width: 300px;
+            width: 100%;
+            max-width: 300px;
             height: auto;
-            display: flex;
-            margin-left: 50%;
+            display: block;
             border-radius: 10px;
             transform: rotate(3deg); 
             box-shadow: 5px 5px 15px rgba(255, 0, 0, 0.768);
@@ -147,6 +149,14 @@
 
         .button {
             display: inline-block;
+
+            font-family: inherit;
+            font-size: inherit;
+            font-style: normal;
+            font-weight: bold;
+            line-height: inherit;
+            letter-spacing: normal;
+            text-transform: none;
 
             background-color: #d90000;
             color: white;
@@ -314,12 +324,87 @@
             background-color: #080808;
         }
 
+        .semester-content[hidden] {
+            display: none !important;
+        }
+
+        [data-view-selection][hidden] {
+            display: none !important;
+        }
+
+        .semester-content {
+            margin-top: 25px;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: max-height 0.45s ease, opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .semester-content.is-open {
+            max-height: 2000px;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .semester-selection {
+            max-height: 500px;
+            opacity: 1;
+            transition: max-height 0.35s ease, opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .semester-selection.is-closing {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(-6px);
+            pointer-events: none;
+        }
+
+        .semester-selection .card.is-selected {
+            border-color: #e00000;
+            box-shadow: 0 8px 25px rgba(200, 0, 0, 0.2);
+        }
+
+        .open-folder-title {
+            color: #ff1e1e;
+            margin-bottom: 20px;
+        }
+
+        .view-back {
+            margin: 25px auto 0;
+        }
+
+        nav {
+            scroll-margin-top: 20px;
+        }
+
+        .semester-content {
+            scroll-margin-top: 100px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .semester-content,
+            .semester-selection {
+                transition: none;
+                transform: none;
+            }
+        }
+
 
         /* =====================================================
            QUIZZES
         ===================================================== */
 
         .quiz-section {
+            background-color: #0d0d0d;
+        }
+
+        .card-subtitle {
+            color: #bbbbbb !important;
+        }
+
+        .certificate-section {
             background-color: #0d0d0d;
         }
 
@@ -335,6 +420,19 @@
 
         .exam-section {
             background-color: #080808;
+        }
+
+        #exams .cards,
+        #projects .cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: stretch;
+        }
+
+        #exams .card,
+        #projects .project-card {
+            width: min(100%, 537.5px);
         }
 
         .exam-score {
@@ -389,6 +487,10 @@
             margin-bottom: 15px;
         }
 
+        .project-card .button {
+            margin: 5px 10px 5px 0;
+        }
+
 
         /* =====================================================
            FOOTER
@@ -415,6 +517,27 @@
             color: #bbbbbb;
         }
 
+
+@media (max-width: 900px) {
+    .hero {
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .hero-content {
+        width: min(100%, 500px);
+    }
+
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-photo {
+        width: min(80%, 300px);
+    }
+}
 
 
  /* =========================

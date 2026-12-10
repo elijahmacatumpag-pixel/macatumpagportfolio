@@ -48,6 +48,10 @@
             </li>
 
             <li>
+                <a href="#certificates">Certificates</a>
+            </li>
+
+            <li>
                 <a href="#exams">Exams</a>
             </li>
 
@@ -154,11 +158,23 @@
         </div>
 
 
+        <div class="cards semester-selection" data-view-selection="activities">
+            <div class="card">
+                <h3>1st Semester</h3>
+                <p>Activities completed during the 1st semester.</p>
+                <button type="button" class="button" data-show-view="activities-first">View Activities</button>
+            </div>
+            <div class="card">
+                <h3>2nd Semester</h3>
+                <p>Activities completed during the 2nd semester.</p>
+                <button type="button" class="button" data-show-view="activities-second">View Activities</button>
+            </div>
+        </div>
+
+        <div class="semester-content" id="activities-first" data-view-group="activities" hidden>
+        <h3 class="open-folder-title">1st Semester</h3>
         <div class="cards">
-
-
             <!-- ACTIVITY 1 -->
-
             <div class="card">
 
                 <h3>Activity 1</h3>
@@ -181,7 +197,6 @@
 
 
             <!-- ACTIVITY 2 -->
-
             <div class="card">
 
                 <h3>Activity 2</h3>
@@ -203,31 +218,21 @@
             </div>
 
 
-            <!-- ACTIVITY 3 -->
-
-           <!-- <div class="card"> 
-
-                <h3>Activity 3</h3>
-
-                <p>
-                    Description of your third activity.
-                </p>
-
-                <p class="date">
-                    Date: October 2026
-                </p>
-
-                <br>
-
-                <a href="#" class="button">
-                    View Activity
-                </a>
-
-            </div> 
-
-
-        </div> -->
-
+        </div>
+        <button type="button" class="button view-back" data-back-view="activities">Back to semesters</button>
+        </div>
+        <div class="semester-content" id="activities-second" data-view-group="activities" hidden>
+            <h3 class="open-folder-title">2nd Semester</h3>
+            <div class="cards">
+                <div class="card">
+                    <h3>Cozy Palace System Papers</h3>
+                    <p>Hotel and Restaurant Reservations Tracking System Website Details</p>
+                    <p class="date">Date: December 2026</p>
+                    <a href="ACTIVITIES/CozyPalace_papersmerged.pdf" target="_blank" rel="noopener noreferrer" class="button">View Papers</a>
+                </div>
+            </div>
+            <button type="button" class="button view-back" data-back-view="activities">Back to semesters</button>
+        </div>
     </section>
 
 
@@ -248,9 +253,14 @@
         </div>
 
 
+        <div class="cards semester-selection" data-view-selection="quizzes">
+            <div class="card"><h3>1st Semester</h3><p>Quizzes completed during the 1st semester.</p><button type="button" class="button" data-show-view="quizzes-first">View Quizzes</button></div>
+            <div class="card"><h3>2nd Semester</h3><p>Quizzes completed during the 2nd semester.</p><button type="button" class="button" data-show-view="quizzes-second">View Quizzes</button></div>
+        </div>
+
+        <div class="semester-content" id="quizzes-first" data-view-group="quizzes" hidden>
+        <h3 class="open-folder-title">1st Semester</h3>
         <div class="cards">
-
-
             <!-- QUIZ 1 -->
 
             <div class="card">
@@ -324,9 +334,52 @@
 
 
         </div>
+        <button type="button" class="button view-back" data-back-view="quizzes">Back to semesters</button>
+        </div>
+        <div class="semester-content" id="quizzes-second" data-view-group="quizzes" hidden>
+            <h3 class="open-folder-title">2nd Semester</h3>
+            <div class="cards">
+                <div class="card"><h3>Quiz 4</h3><p class="card-subtitle">Software Review and Inspection</p><p><a href="QUIZZES/quiz4.pdf" target="_blank" rel="noopener noreferrer" class="button">View Quiz</a></p></div>
+                <div class="card"><h3>Quiz 5</h3><p class="card-subtitle">Advanced Software Architecture and Design Principles</p><p><a href="QUIZZES/quiz5.pdf" target="_blank" rel="noopener noreferrer" class="button">View Quiz</a></p></div>
+            </div>
+            <button type="button" class="button view-back" data-back-view="quizzes">Back to semesters</button>
+        </div>
 
     </section>
 
+
+    <!-- =====================================================
+         CERTIFICATES
+    ===================================================== -->
+
+    <section id="certificates" class="certificate-section">
+        <div class="section-title">
+            <h2>Certificates</h2>
+            <p>Certificates organized by day.</p>
+        </div>
+        <div class="cards semester-selection" data-view-selection="certificates">
+            <div class="card"><h3>Day 1</h3><p>View certificates from Day 1.</p><button type="button" class="button" data-show-view="certificates-day1">View Certificates</button></div>
+            <div class="card"><h3>Day 2</h3><p>View certificates from Day 2.</p><button type="button" class="button" data-show-view="certificates-day2">View Certificates</button></div>
+        </div>
+        <div class="semester-content" id="certificates-day1" data-view-group="certificates" hidden>
+            <div class="cards">
+                <div class="card"><h3>Topic 1</h3><a href="CERTS/DAY1/TOPIC1_MACATUMPAG.pdf" target="_blank" rel="noopener noreferrer" class="button">View Certificate</a></div>
+                <div class="card"><h3>Topic 2</h3><a href="CERTS/DAY1/TPOC2_MACATUMPAG.pdf" target="_blank" rel="noopener noreferrer" class="button">View Certificate</a></div>
+                <div class="card"><h3>Topic 3</h3><a href="CERTS/DAY1/TOPIC3_MACATUMPAG.pdf" target="_blank" rel="noopener noreferrer" class="button">View Certificate</a></div>
+                <div class="card"><h3>Topic 4</h3><a href="CERTS/DAY1/TOPIC4_MACATUMPAG.pdf" target="_blank" rel="noopener noreferrer" class="button">View Certificate</a></div>
+            </div>
+            <button type="button" class="button view-back" data-back-view="certificates">Back to folders</button>
+        </div>
+        <div class="semester-content" id="certificates-day2" data-view-group="certificates" hidden>
+            <div class="cards">
+                <div class="card"><h3>Topic 1</h3><a href="CERTS/DAY2/TOPIC1_MACATUMPAG.pdf" target="_blank" rel="noopener noreferrer" class="button">View Certificate</a></div>
+                <div class="card"><h3>Topic 2</h3><a href="CERTS/DAY2/TOPIC2_MACATUMPAG.pdf" target="_blank" rel="noopener noreferrer" class="button">View Certificate</a></div>
+                <div class="card"><h3>Topic 3</h3><a href="CERTS/DAY2/TOPIC3_MACATUMPAG.pdf" target="_blank" rel="noopener noreferrer" class="button">View Certificate</a></div>
+                <div class="card"><h3>Topic 4</h3><a href="CERTS/DAY2/TOPIC4_MACATUMPAG.pdf" target="_blank" rel="noopener noreferrer" class="button">View Certificate</a></div>
+            </div>
+            <button type="button" class="button view-back" data-back-view="certificates">Back to folders</button>
+        </div>
+    </section>
 
     <!-- =====================================================
          EXAMS
@@ -370,31 +423,6 @@
 
 
             </div>
-
-
-            <!-- FINAL EXAM (NO INPUT YET)-->
-
-            <div class="card">
-
-                <h3>Final Examination</h3>
-
-                <p>No exam results available yet.</p>
-
-                <!-- <p>
-                    Coverage: [Topics Covered]
-                </p>
-
-                <p class="exam-score">
-                    Score: [Score] / [Total]
-                </p>
-
-                <p class="date">
-                    Date: [Exam Date]
-                </p> -->
-
-            </div> 
-
-            
 
 
         </div>
@@ -471,13 +499,11 @@
 
 
 
-            <!-- No Projects Yet -->
-
             <div class="project-card">
-
-                <h3>No projects available yet.</h3>
-
-               
+                <h3>Cozy Palace Hotel and Restaurant Reservations Tracking System</h3>
+                <p>Hotel and restaurant reservations tracking system website.</p>
+                <a href="https://cozy-palace-six.vercel.app/" target="_blank" rel="noopener noreferrer" class="button">View System</a>
+                <a href="https://github.com/neilfrfr/cozy-palace.git" target="_blank" rel="noopener noreferrer" class="button">View GitHub Repository</a>
             </div>
 
 
