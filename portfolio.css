@@ -3,6 +3,12 @@
            GENERAL
         ===================================================== */
 
+        :root {
+            --motion-duration: 240ms;
+            --motion-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+            --nav-offset: 100px;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -40,6 +46,15 @@
             z-index: 1000;
 
             border-bottom: 1px solid #2a2a2a;
+            transition: background-color var(--motion-duration) var(--motion-ease),
+                box-shadow var(--motion-duration) var(--motion-ease),
+                border-color var(--motion-duration) var(--motion-ease);
+        }
+
+        nav.is-scrolled {
+            background-color: rgba(5, 5, 5, 0.96);
+            border-bottom-color: #3b1111;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
         }
 
         .logo img{
@@ -57,11 +72,101 @@
 
         .nav-links a {
             color: #ffffff;
-            transition: 0.3s;
+            position: relative;
+            transition: color var(--motion-duration) var(--motion-ease);
         }
 
-        .nav-links a:hover {
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -5px;
+            height: 2px;
+            background: #e00000;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform var(--motion-duration) var(--motion-ease);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.is-active {
             color: #ff1e1e;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.is-active::after {
+            transform: scaleX(1);
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid #ff4a4a;
+            outline-offset: 4px;
+            border-radius: 4px;
+        }
+
+        .custom-cursor {
+            display: none;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            html.custom-cursor-active,
+            html.custom-cursor-active body,
+            html.custom-cursor-active body * {
+                cursor: none !important;
+            }
+
+            html.custom-cursor-active .custom-cursor {
+                display: block;
+                position: fixed;
+                top: 0;
+                left: 0;
+                z-index: 2001;
+                pointer-events: none;
+                border-radius: 50%;
+                opacity: 0;
+                translate: var(--cursor-x, -100px) var(--cursor-y, -100px);
+                transform: translate(-50%, -50%);
+                scale: 1;
+                transition: opacity 120ms ease, scale 160ms var(--motion-ease);
+                will-change: translate, scale;
+            }
+
+            html.custom-cursor-active .custom-cursor.is-visible {
+                opacity: 1;
+            }
+
+            .custom-cursor-dot {
+                width: 9px;
+                height: 9px;
+                border: 1.5px solid #ff3030;
+                box-shadow: 0 0 8px rgba(255, 20, 20, 0.55);
+            }
+
+            .custom-cursor-trail {
+                width: 34px;
+                height: 34px;
+                background: rgba(220, 0, 0, 0.12);
+                border: 1px solid rgba(255, 50, 50, 0.36);
+            }
+
+            .custom-cursor-dot.is-hovering {
+                scale: 1.65;
+            }
+
+            .custom-cursor-trail.is-hovering {
+                scale: 1.18;
+                background: rgba(220, 0, 0, 0.18);
+            }
+
+            .custom-cursor-dot.is-clicking {
+                scale: 0.65;
+            }
+
+            .custom-cursor-trail.is-clicking {
+                scale: 0.88;
+            }
         }
 
 
@@ -138,10 +243,20 @@
             border-radius: 10px;
             transform: rotate(3deg); 
             box-shadow: 5px 5px 15px rgba(255, 0, 0, 0.768);
+            transition: transform 300ms var(--motion-ease), box-shadow 300ms var(--motion-ease);
+            transform-style: preserve-3d;
+            will-change: transform;
             
             
         }
 
+
+        @media (hover: hover) and (pointer: fine) {
+            .hero-photo img.is-tilt-enabled:hover {
+                transform: perspective(900px) rotate(3deg) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) scale(1.025);
+                box-shadow: 0 10px 28px rgba(255, 0, 0, 0.38), 0 0 18px rgba(255, 0, 0, 0.2);
+            }
+        }
 
         /* =====================================================
            BUTTON
@@ -167,7 +282,10 @@
 
             font-weight: bold;
 
-            transition: 0.3s;
+            transition: background-color var(--motion-duration) var(--motion-ease),
+                box-shadow var(--motion-duration) var(--motion-ease),
+                transform var(--motion-duration) var(--motion-ease),
+                filter var(--motion-duration) var(--motion-ease);
 
             border: 1px solid #ff1e1e;
         }
@@ -181,6 +299,11 @@
                 0 0 15px rgba(255, 0, 0, 0.5);
         }
 
+        .button:active {
+            transform: translateY(1px) scale(0.98);
+            filter: brightness(1.08);
+        }
+
 
         /* =====================================================
            SECTIONS
@@ -188,6 +311,7 @@
 
         section {
             padding: 80px 8%;
+            scroll-margin-top: var(--nav-offset);
         }
 
         .section-title {
@@ -270,10 +394,13 @@
             box-shadow:
                 0 5px 20px rgba(0, 0, 0, 0.5);
 
-            transition: 0.3s;
+            transition: transform var(--motion-duration) var(--motion-ease),
+                border-color var(--motion-duration) var(--motion-ease),
+                box-shadow var(--motion-duration) var(--motion-ease);
         }
 
-        .card:hover {
+        .card:hover,
+        .card:focus-within {
             transform: translateY(-5px);
 
             border-color: #e00000;
@@ -338,7 +465,7 @@
             overflow: hidden;
             opacity: 0;
             transform: translateY(8px);
-            transition: max-height 0.45s ease, opacity 0.3s ease, transform 0.3s ease;
+            transition: max-height 420ms var(--motion-ease), opacity 260ms var(--motion-ease), transform 260ms var(--motion-ease);
         }
 
         .semester-content.is-open {
@@ -350,7 +477,7 @@
         .semester-selection {
             max-height: 500px;
             opacity: 1;
-            transition: max-height 0.35s ease, opacity 0.25s ease, transform 0.25s ease;
+            transition: max-height 350ms var(--motion-ease), opacity 240ms var(--motion-ease), transform 240ms var(--motion-ease);
         }
 
         .semester-selection.is-closing {
@@ -465,10 +592,13 @@
             box-shadow:
                 0 5px 20px rgba(0, 0, 0, 0.5);
 
-            transition: 0.3s;
+            transition: transform var(--motion-duration) var(--motion-ease),
+                border-color var(--motion-duration) var(--motion-ease),
+                box-shadow var(--motion-duration) var(--motion-ease);
         }
 
-        .project-card:hover {
+        .project-card:hover,
+        .project-card:focus-within {
             transform: translateY(-5px);
 
             border-left-color: #ff1e1e;
@@ -515,6 +645,53 @@
 
         footer p:first-child {
             color: #bbbbbb;
+        }
+
+        .reveal-on-scroll {
+            opacity: 1;
+            transform: none;
+        }
+
+        .js-enabled .reveal-on-scroll {
+            transition: opacity 420ms var(--motion-ease), transform 420ms var(--motion-ease),
+                border-color var(--motion-duration) var(--motion-ease),
+                border-left-color var(--motion-duration) var(--motion-ease),
+                box-shadow var(--motion-duration) var(--motion-ease);
+        }
+
+        .js-enabled .reveal-on-scroll:not(.is-revealed) {
+            opacity: 0;
+            transform: translateY(14px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+
+            .js-enabled .reveal-on-scroll:not(.is-revealed) {
+                opacity: 1;
+                transform: none;
+            }
+
+            .hero-photo img.is-tilt-enabled:hover,
+            .hero-photo img {
+                transform: rotate(3deg);
+            }
+
+            .card:hover,
+            .card:focus-within,
+            .project-card:hover,
+            .project-card:focus-within,
+            .button:hover,
+            .button:active {
+                transform: none;
+            }
         }
 
 
