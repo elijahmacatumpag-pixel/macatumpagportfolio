@@ -126,11 +126,9 @@
                 pointer-events: none;
                 border-radius: 50%;
                 opacity: 0;
-                translate: var(--cursor-x, -100px) var(--cursor-y, -100px);
-                transform: translate(-50%, -50%);
-                scale: 1;
-                transition: opacity 120ms ease, scale 160ms var(--motion-ease);
-                will-change: translate, scale;
+                transform: translate3d(var(--cursor-x, -100px), var(--cursor-y, -100px), 0) translate(-50%, -50%);
+                transition: opacity 120ms ease, width 160ms var(--motion-ease), height 160ms var(--motion-ease);
+                will-change: transform;
             }
 
             html.custom-cursor-active .custom-cursor.is-visible {
@@ -152,20 +150,24 @@
             }
 
             .custom-cursor-dot.is-hovering {
-                scale: 1.65;
+                width: 15px;
+                height: 15px;
             }
 
             .custom-cursor-trail.is-hovering {
-                scale: 1.18;
+                width: 40px;
+                height: 40px;
                 background: rgba(220, 0, 0, 0.18);
             }
 
             .custom-cursor-dot.is-clicking {
-                scale: 0.65;
+                width: 6px;
+                height: 6px;
             }
 
             .custom-cursor-trail.is-clicking {
-                scale: 0.88;
+                width: 30px;
+                height: 30px;
             }
         }
 
