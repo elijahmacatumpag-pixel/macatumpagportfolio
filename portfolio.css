@@ -619,8 +619,22 @@
             margin-bottom: 15px;
         }
 
-        .project-card .button {
-            margin: 5px 10px 5px 0;
+        .project-card .project-actions {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            width: 100%;
+        }
+
+        .project-card .project-actions .button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 0;
+            margin: 0;
+            padding: 8px 10px;
+            text-align: center;
+            overflow-wrap: anywhere;
         }
 
 
@@ -805,6 +819,12 @@
     .card .button {
         width: 100%;
         max-width: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .project-card .project-actions {
+        grid-template-columns: 1fr;
     }
 }
         
